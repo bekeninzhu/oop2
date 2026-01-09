@@ -1,31 +1,44 @@
-// Parent class with encapsulation
-class Person {
-    private String name; // Private field
-    private int age; // Private field
+// parent класс - Owner және Veterinarian осыдан мұрагер болады
+public class Person {
+    private int id;
+    private String name;
 
-    // Setter with validation (Encapsulation)
-    public void setName(String name) {
-        if (name != null && !name.isEmpty()) {
-            this.name = name;
-        } else {
-            System.out.println("Invalid name");
-        }
+    // Constructor with parameters
+    public Person(int id, String name) {
+        this.id = id;
+        this.name = name;
     }
 
-    public void setAge(int age) {
-        if (age > 0) {
-            this.age = age;
-        } else {
-            System.out.println("Invalid age");
-        }
+    // Default constructor
+    public Person() {
+        this.id = 0;
+        this.name = "Unknown";
     }
 
-    // Getter methods
+    // Getters and Setters
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
     public String getName() {
         return name;
     }
 
-    public int getAge() {
-        return age;
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    // Polymorphism үшін әдіс - әр child класста override болады
+    public void work() {
+        System.out.println(name + " is working.");
+    }
+
+    @Override
+    public String toString() {
+        return "Person{id=" + id + ", name='" + name + "'}";
     }
 }
